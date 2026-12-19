@@ -8,17 +8,40 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 32'%3E%3Ccircle cx='17' cy='16' r='14' fill='%231d3a5e'/%3E%3Ccircle cx='31' cy='16' r='14' fill='%23d9b877'/%3E%3Cpath d='M24 3.88 A14 14 0 0 1 24 28.12 A14 14 0 0 1 24 3.88 Z' fill='%23a5864a'/%3E%3C/svg%3E">
 <style>
   html,body{margin:0;padding:0;height:100%;background:#0e2038;overflow:hidden}
-  #lens{display:block;width:100vw;height:100vh;height:100dvh;border:0;background:#f4f6f9}
-  #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fafaf8;font-family:Georgia,"Songti SC","STSong",serif;background:#0e2038;transition:opacity .4s;z-index:2}
-  #boot .b1{font-size:22px;letter-spacing:.16em}
-  #boot .b2{font-size:11px;letter-spacing:.3em;color:rgba(250,250,248,.55);font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-  #boot .b3{font-size:12px;color:rgba(250,250,248,.6);font-family:"PingFang SC","Microsoft YaHei",sans-serif;margin-top:8px;display:none;text-align:center;line-height:1.8;padding:0 24px}
-  #boot .b3 a{color:#d9b877}
+  #lens{display:block;width:100vw;height:100vh;height:100dvh;border:0;background:#0e2038}
+  #boot{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:#0e2038;color:#fafaf8;overflow:hidden;transition:opacity .45s ease}
+  #boot.gone{opacity:0;pointer-events:none}
+  #boot .ring{position:absolute;border:1px solid rgba(217,184,119,.16);border-radius:50%;pointer-events:none}
+  #boot .r1{width:760px;height:760px;right:-260px;top:-320px}
+  #boot .r2{width:480px;height:480px;right:-120px;top:-180px;border-color:rgba(217,184,119,.09)}
+  #boot .r3{width:620px;height:620px;left:-300px;bottom:-360px;border-color:rgba(250,250,248,.06)}
+  #boot .b-in{position:relative;text-align:center;padding:0 32px;animation:brise .7s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes brise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  #boot .b-mark{display:block;margin:0 auto 20px;width:68px;height:45px}
+  #boot .b1{font-family:Georgia,"Songti SC","STSong",serif;font-size:28px;letter-spacing:.3em;text-indent:.3em;font-weight:500}
+  #boot .b2{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:10.5px;letter-spacing:.42em;text-indent:.42em;color:rgba(217,184,119,.9);margin-top:12px}
+  #boot .b-rule{width:44px;height:1px;background:rgba(217,184,119,.6);margin:24px auto 20px}
+  #boot .b-bar{width:132px;height:1px;background:rgba(250,250,248,.16);margin:0 auto;position:relative;overflow:hidden}
+  #boot .b-bar i{position:absolute;left:0;top:0;height:1px;width:40%;background:#d9b877;animation:bload 1.5s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes bload{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+  #boot .b3{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;letter-spacing:.14em;color:rgba(250,250,248,.42);margin-top:18px;display:none}
   #boot.slow .b3{display:block}
+  #boot .b3 a{color:#d9b877;text-decoration:none;border-bottom:1px solid rgba(217,184,119,.4);padding-bottom:1px}
+  @media(prefers-reduced-motion:reduce){#boot .b-in{animation:none}#boot .b-bar i{animation:none;transform:none;width:100%;opacity:.5}}
 </style>
 </head>
 <body>
-<div id="boot"><div class="b1">投资透镜</div><div class="b2">INVESTOR LENS</div><div class="b3">正在加载诊断引擎…如长时间未加载，请<a href="https://investor-lens.app.workbuddy.host/?sharecode=OM5RGKIYS5" target="_blank" rel="noopener">点此直接打开</a></div></div>
+<div id="boot">
+  <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+  <div class="b-in">
+    <svg class="b-mark" viewBox="0 0 48 32" aria-hidden="true"><circle cx="17" cy="16" r="14" fill="#d9b877" opacity=".92"/><circle cx="31" cy="16" r="14" fill="#fafaf8" opacity=".82"/><path d="M24 3.88 A14 14 0 0 1 24 28.12 A14 14 0 0 1 24 3.88 Z" fill="#0e2038"/></svg>
+    <div class="b1">投资透镜</div>
+    <div class="b2">INVESTOR LENS</div>
+    <div class="b-rule"></div>
+    <div class="b-bar"><i></i></div>
+    <div class="b3">正在进入诊断引擎 · 如长时间未加载，请<a href="https://investor-lens.app.workbuddy.host/?sharecode=OM5RGKIYS5" target="_blank" rel="noopener">点此直接打开</a></div>
+  </div>
+</div>
 <iframe id="lens" title="投资透镜 Investor Lens" allow="clipboard-write; fullscreen; downloads; autoplay" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <script>
 (function(){
@@ -26,9 +49,13 @@
   var frame=document.getElementById('lens'),boot=document.getElementById('boot');
   function srcWithHash(){return BASE+(location.hash||'');}
   frame.src=srcWithHash();
-  var loaded=false;
-  frame.addEventListener('load',function(){loaded=true;boot.style.opacity='0';setTimeout(function(){boot.style.display='none'},450);});
-  setTimeout(function(){if(!loaded){boot.classList.add('slow');boot.style.opacity='1';boot.style.display='flex';}},8000);
+  var hidden=false;
+  function hide(){if(hidden)return;hidden=true;boot.classList.add('gone');setTimeout(function(){boot.style.display='none'},480);}
+  frame.addEventListener('load',hide);
+  /* 应用自身已有加载/密码界面：外层引导最多停留 2.6s，避免卡在待机页 */
+  var t0=Date.now();
+  var timer=setTimeout(function(){ if(!hidden){ if(Date.now()-t0>6000){boot.classList.add('slow');boot.classList.remove('gone');boot.style.display='flex';} else hide(); } },2600);
+  setTimeout(function(){ if(!hidden) { boot.classList.add('slow'); boot.style.display='flex'; boot.style.opacity='1'; boot.classList.remove('gone'); } },6000);
   window.addEventListener('hashchange',function(){ if(frame.src!==srcWithHash()){ frame.src=srcWithHash(); } });
 })();
 </script>
